@@ -4,13 +4,13 @@ Obstaculo::Obstaculo(float x, float y) {
     shape.setSize(sf::Vector2f(30, 50));
     shape.setFillColor(sf::Color::Red);
     shape.setPosition(x, y);
-    velocidad = 0.75f; // Velocidad inicial de los obstáculos reducida a la mitad
+    velocidad = 0.75f; // Velocidad inicial de los obstáculos 
     contado = false;  // Inicializamos como no contado
 }
 
 void Obstaculo::actualizar() {
-    // Los obstáculos ya no se mueven
-    // shape.move(-velocidad, 0);
+    
+    
 
     // Si el obstáculo se sale de la pantalla, lo reiniciamos en la derecha
     if (shape.getPosition().x < -30) {

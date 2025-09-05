@@ -25,7 +25,7 @@ void Jugador::actualizar() {
         velocidadVertical = 0.0f;
     }
 
-    // Asegurarse de que el jugador no se hunda en el suelo
+    // Asegura de que el jugador no se hunda en el suelo
     if (shape.getPosition().y >= 300) {
         shape.setPosition(shape.getPosition().x, 300);
         velocidadVertical = 0;

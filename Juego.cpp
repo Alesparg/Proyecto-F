@@ -7,48 +7,48 @@ Juego::Juego() : nivelDificultad(1), obstaculosSuperados(0), juegoTerminado(fals
     vista.setSize(800, 600);
     vista.setCenter(400, 300);
 
-    // Cargar la textura del jugador
+    // Carga la textura del jugador
     if (!texturaJugador.loadFromFile("assets/saltador de vallas.jpg")) {
         std::cerr << "Error al cargar la imagen del jugador" << std::endl;
     }
 
-    // Cargar la textura del obstáculo
+    // Carga la textura del obstáculo
     if (!texturaObstaculo.loadFromFile("assets/valla.jpg")) {
         std::cerr << "Error al cargar la imagen de la valla" << std::endl;
     }
 
-    // Cargar el sonido de salto
+    // Carga el sonido de salto
     if (!bufferSalto.loadFromFile("assets/golpe-seco.wav")) {
         std::cerr << "Error al cargar el sonido de salto" << std::endl;
     }
     sonidoSalto.setBuffer(bufferSalto);
     sonidoSalto.setVolume(70.0f);
 
-    // Cargar la música de fondo
+    // Carga la música de fondo
     if (!musicaFondo.openFromFile("assets/video-game-boss-fiight-259885 (online-audio-converter.com).wav")) {
         std::cerr << "Error al cargar la música de fondo" << std::endl;
     }
-    musicaFondo.setVolume(30.0f); // Ajustar el volumen al 30%
-    musicaFondo.setLoop(true); // Repetir la música continuamente
-    musicaFondo.play(); // Iniciar la música inmediatamente
+    musicaFondo.setVolume(30.0f); // Ajusta el volumen al 30%
+    musicaFondo.setLoop(true); // Repite la música continuamente
+    musicaFondo.play(); // Inicia la música inmediatamente
 
-    // Configurar el sprite del jugador
+    // Configura el sprite del jugador
     jugador.setTexture(texturaJugador);
     float escalaX = 150.0f / texturaJugador.getSize().x;
     float escalaY = 150.0f / texturaJugador.getSize().y;
     jugador.setScale(escalaX, escalaY);
     jugador.setPosition(100, 450);
 
-    // Configurar el suelo
+    // Configura el suelo
     suelo.setSize(sf::Vector2f(10000, 100));
     suelo.setPosition(-1000, 600);
     suelo.setFillColor(sf::Color(150, 75, 0));
 
-    // Inicializar el contador y textos
+    // Inicializa el contador y textos
     inicializarContador();
     inicializarTextosGameOver();
     
-    // Inicializar obstáculos al final
+    // Inicializa obstáculos al final
     inicializarObstaculos();
 }
 
@@ -66,7 +66,7 @@ void Juego::inicializarObstaculos() {
         sf::Sprite obstaculo;
         obstaculo.setTexture(texturaObstaculo);
         
-        // Ajustar el tamaño de la valla
+        // Ajusta el tamaño de la valla
         float escalaX = 60.0f / texturaObstaculo.getSize().x;
         float escalaY = 80.0f / texturaObstaculo.getSize().y;
         obstaculo.setScale(escalaX, escalaY);
@@ -78,7 +78,7 @@ void Juego::inicializarObstaculos() {
 
 void Juego::inicializarContador() {
     try {
-        // Verificar si el archivo de fuente existe
+        // Verifica si el archivo de fuente existe
         std::string rutaFuente = "assets/Manrope-VariableFont_wght.ttf";
         std::ifstream archivo(rutaFuente);
         if (!archivo.good()) {
@@ -88,7 +88,7 @@ void Juego::inicializarContador() {
         }
         archivo.close();
 
-        // Crear y cargar la fuente Manrope
+        // Crea y cargar la fuente Manrope
         fuente = new sf::Font();
         if (!fuente->loadFromFile(rutaFuente)) {
             std::cerr << "Error: No se pudo cargar la fuente Manrope desde: " << rutaFuente << std::endl;
@@ -99,13 +99,13 @@ void Juego::inicializarContador() {
             return;
         }
 
-        // Configurar el texto del contador
+        // Configura el texto del contador
         textoContador.setFont(*fuente);
         textoContador.setString("Obstaculos: 0");
-        textoContador.setCharacterSize(40); // Aumentamos el tamaño de la fuente
+        textoContador.setCharacterSize(40); //  tamaño de la fuente
         textoContador.setFillColor(sf::Color::Black);
         textoContador.setStyle(sf::Text::Bold);
-        textoContador.setPosition(400, 20); // Posición más centrada
+        textoContador.setPosition(400, 20); 
 
         std::cout << "Contador inicializado correctamente con la fuente Manrope" << std::endl;
     }
@@ -163,9 +163,9 @@ void Juego::actualizar() {
         if (nivel >= 2) {
             velocidadActual = 9.0f;  // Segunda mejora de velocidad (máxima)
         }
-        // No aumentamos más la velocidad después de 9
+        
 
-        // Mover el jugador hacia la derecha con la velocidad actualizada
+        // Mueve el jugador hacia la derecha con la velocidad actualizada
         jugador.move(velocidadActual, 0);
 
         // Actualizar el salto
@@ -173,7 +173,7 @@ void Juego::actualizar() {
             jugador.move(0, -velocidadSalto);
             velocidadSalto -= gravedad;
 
-            // Verificar si el jugador ha aterrizado
+            // Verifica si el jugador ha aterrizado
             if (jugador.getPosition().y >= 450) {
                 jugador.setPosition(jugador.getPosition().x, 450);
                 saltando = false;
@@ -181,7 +181,7 @@ void Juego::actualizar() {
             }
         }
 
-        // Generar más suelo si es necesario
+        // Genera más suelo si es necesario
         float posicionJugadorX = jugador.getPosition().x;
         float anchoSuelo = suelo.getSize().x;
         float posicionSueloX = suelo.getPosition().x;
@@ -191,7 +191,7 @@ void Juego::actualizar() {
             suelo.setSize(sf::Vector2f(anchoSuelo + 1000, 100));
         }
 
-        // Actualizar obstáculos
+        // Actualiza obstáculos
         auto it = obstaculos.begin();
         while (it != obstaculos.end()) {
             // Si el jugador pasó el obstáculo y no ha sido contado antes
@@ -205,7 +205,7 @@ void Juego::actualizar() {
                 }
             }
 
-            // Eliminar obstáculos que quedaron muy atrás
+            // Elimina obstáculos que quedaron muy atrás
             if (it->getPosition().x < jugador.getPosition().x - 1000) {
                 obstaculosContados.erase(it->getPosition().x);
                 it = obstaculos.erase(it);
@@ -256,7 +256,7 @@ void Juego::renderizar(sf::RenderWindow& ventana) {
             // Guardar la vista original
             sf::View vistaOriginal = ventana.getView();
 
-            // Actualizar la vista para seguir al jugador
+            // Actualiza la vista para seguir al jugador
             vista.setCenter(jugador.getPosition().x + 400, 400);
             ventana.setView(vista);
 
@@ -288,15 +288,15 @@ void Juego::renderizar(sf::RenderWindow& ventana) {
 void Juego::verificarColisiones() {
     if (!juegoTerminado) {
         sf::FloatRect jugadorBounds = jugador.getGlobalBounds();
-        // Ajustar el área de colisión del jugador para ser más precisa
-        jugadorBounds.width *= 0.8f;  // Reducir el ancho del área de colisión al 80%
-        jugadorBounds.height *= 0.8f; // Reducir el alto del área de colisión al 80%
-        jugadorBounds.left += jugador.getGlobalBounds().width * 0.1f; // Centrar el área de colisión
+        // Ajusta el área de colisión del jugador para ser más precisa
+        jugadorBounds.width *= 0.8f;  
+        jugadorBounds.height *= 0.8f; 
+        jugadorBounds.left += jugador.getGlobalBounds().width * 0.1f; // Centra el área de colisión
         jugadorBounds.top += jugador.getGlobalBounds().height * 0.1f;
 
         for (const auto& obstaculo : obstaculos) {
             sf::FloatRect obstaculoBounds = obstaculo.getGlobalBounds();
-            // Ajustar el área de colisión del obstáculo
+            // Ajusta el área de colisión del obstáculo
             obstaculoBounds.width *= 0.8f;
             obstaculoBounds.height *= 0.8f;
             obstaculoBounds.left += obstaculo.getGlobalBounds().width * 0.1f;
@@ -318,7 +318,7 @@ void Juego::verificarColisiones() {
 
 void Juego::incrementarDificultad() {
     nivelDificultad++;
-    // Ya no generamos obstáculos aquí, se generan continuamente en actualizar
+    
 }
 
 bool Juego::estaTerminado() const {
@@ -327,25 +327,25 @@ bool Juego::estaTerminado() const {
 
 void Juego::inicializarTextosGameOver() {
     if (fuente) {
-        // Configurar texto Game Over
+        // Configura texto Game Over
         textoGameOver.setFont(*fuente);
         textoGameOver.setString("GAME OVER");
         textoGameOver.setCharacterSize(60);
         textoGameOver.setFillColor(sf::Color::Red);
         textoGameOver.setStyle(sf::Text::Bold);
 
-        // Centrar el texto Game Over
+        // Centra el texto Game Over
         sf::FloatRect boundsGameOver = textoGameOver.getLocalBounds();
         textoGameOver.setPosition(400 - boundsGameOver.width / 2, 150);
 
-        // Configurar texto de puntuación
+        // Configura texto de puntuación
         textoPuntuacion.setFont(*fuente);
         textoPuntuacion.setString("Puntuación: 0");
         textoPuntuacion.setCharacterSize(40);
         textoPuntuacion.setFillColor(sf::Color::Black);
         textoPuntuacion.setStyle(sf::Text::Bold);
 
-        // Centrar el texto de puntuación
+        // Centra el texto de puntuación
         sf::FloatRect boundsPuntuacion = textoPuntuacion.getLocalBounds();
         textoPuntuacion.setPosition(400 - boundsPuntuacion.width / 2, 250);
     }

@@ -8,15 +8,15 @@ int main() {
     Juego* juego = nullptr;
 
     try {
-        // Crear la ventana principal
+        // Crea la ventana principal
         ventana = new sf::RenderWindow(sf::VideoMode(800, 400), "El Saltador de Vallas");
         if (!ventana || !ventana->isOpen()) {
             std::cerr << "Error: No se pudo crear la ventana" << std::endl;
             return 1;
         }
 
-        ventana->setFramerateLimit(60);  // Limitar FPS para estabilidad
-        ventana->setVerticalSyncEnabled(true);  // Habilitar sincronización vertical
+        ventana->setFramerateLimit(60);  // Limita FPS para estabilidad
+        ventana->setVerticalSyncEnabled(true);  // Habilita sincronización vertical
 
         // Crear el menú
         menu = new Menu();
@@ -45,12 +45,12 @@ int main() {
                     }
                 }
                 else {
-                    // Estamos en el juego
+                    
                     if (juego->estaTerminado()) {
-                        // Obtener la puntuación final y mostrarla en el menú
+                        // Obtiene la puntuación final y mostrarla en el menú
                         menu->mostrarPuntuacionFinal(juego->getPuntuacionFinal());
 
-                        // Limpiar el juego actual
+                        // Limpia el juego actual
                         delete juego;
                         juego = nullptr;
                     }
@@ -62,9 +62,9 @@ int main() {
                     }
                 }
 
-                // Verificar si el menú indica que se debe iniciar un nuevo juego
+                // Verifica si el menú indica que se debe iniciar un nuevo juego
                 if (menu && menu->estaJuegoIniciado() && !juego) {
-                    // Crear nuevo juego
+                    // Crea nuevo juego
                     juego = new Juego();
                     if (!juego) {
                         std::cerr << "Error: No se pudo crear el juego" << std::endl;
