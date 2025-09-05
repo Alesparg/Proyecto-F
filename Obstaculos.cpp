@@ -10,7 +10,9 @@ Obstaculo::Obstaculo(float x, float y) {
 
 void Obstaculo::actualizar() {
     
-    
+        
+
+
 
     // Si el obstáculo se sale de la pantalla, lo reiniciamos en la derecha
     if (shape.getPosition().x < -30) {
